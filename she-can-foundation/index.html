@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>She Can Foundation</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff;
+      color: #222;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav h1 {
+      color: #ff4f81;
+      font-size: 30px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff4f81;
+    }
+
+    .donate-btn {
+      text-decoration: none;
+      background: #ff4f81;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .donate-btn:hover {
+      background: #ff2567;
+    }
+
+    /* HERO */
+
+    .hero {
+      height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5),
+          rgba(0, 0, 0, 0.5)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1974&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: white;
+    }
+
+    .hero-content h2 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      line-height: 1.7;
+      max-width: 700px;
+    }
+
+    .hero-content a {
+      text-decoration: none;
+    }
+
+    .hero-content button {
+      padding: 15px 35px;
+      border: none;
+      background: #ff4f81;
+      color: white;
+      font-size: 18px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .hero-content button:hover {
+      background: #ff2567;
+      transform: scale(1.05);
+    }
+
+    /* ABOUT */
+
+    .about {
+      padding: 90px 10%;
+      text-align: center;
+    }
+
+    .about h2 {
+      color: #ff4f81;
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    /* MISSION */
+
+    .mission {
+      background: #fff5f8;
+      padding: 90px 10%;
+    }
+
+    .mission h2 {
+      text-align: center;
+      color: #ff4f81;
+      margin-bottom: 50px;
+      font-size: 40px;
+    }
+
+    .mission-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .mission-card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .mission-card i {
+      font-size: 45px;
+      color: #ff4f81;
+      margin-bottom: 20px;
+    }
+
+    .mission-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .mission-card p {
+      line-height: 1.7;
+    }
+
+    /* PROGRAMS */
+
+    .programs {
+      padding: 90px 10%;
+    }
+
+    .programs h2 {
+      text-align: center;
+      color: #ff4f81;
+      margin-bottom: 50px;
+      font-size: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      color: #ff4f81;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      line-height: 1.7;
+    }
+
+    /* IMPACT */
+
+    .impact {
+      padding: 90px 10%;
+      background: #ff4f81;
+      color: white;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .impact div {
+      margin: 20px;
+    }
+
+    .impact h2 {
+      font-size: 55px;
+      margin-bottom: 10px;
+    }
+
+    .impact p {
+      font-size: 18px;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials {
+      padding: 90px 10%;
+      background: #fff5f8;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      color: #ff4f81;
+      margin-bottom: 50px;
+      font-size: 40px;
+    }
+
+    .testimonial-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial p {
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .testimonial h4 {
+      color: #ff4f81;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding: 90px 10%;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #ff4f81;
+      margin-bottom: 20px;
+      font-size: 40px;
+    }
+
+    .contact p {
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      max-width: 600px;
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .contact button {
+      padding: 15px 35px;
+      border: none;
+      background: #ff4f81;
+      color: white;
+      border-radius: 30px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: #ff2567;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .social-icons {
+      margin-top: 15px;
+    }
+
+    .social-icons i {
+      font-size: 22px;
+      margin: 0 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-icons i:hover {
+      color: #ff4f81;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-content h2 {
+        font-size: 40px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+      }
+
+      .impact {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>She Can</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="donate-btn">Donate</a>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h2>Empowering Women Through Education</h2>
+
+      <p>
+        She Can Foundation supports women and girls by providing
+        education, skill development and leadership opportunities
+        to build a brighter future.
+      </p>
+
+      <a href="#contact">
+        <button>Join Us</button>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <h2>About Us</h2>
+
+    <p>
+      She Can Foundation is dedicated to empowering women through
+      education, awareness, career guidance and community support.
+      We believe every woman deserves equal opportunities to learn,
+      grow and achieve success.
+    </p>
+
+  </section>
+
+  <!-- MISSION -->
+
+  <section class="mission">
+
+    <h2>Our Mission</h2>
+
+    <div class="mission-container">
+
+      <div class="mission-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h3>Education</h3>
+        <p>
+          Supporting girls and women with quality education
+          and learning opportunities.
+        </p>
+      </div>
+
+      <div class="mission-card">
+        <i class="fa-solid fa-briefcase"></i>
+        <h3>Career Growth</h3>
+        <p>
+          Providing skill development and career guidance
+          for financial independence.
+        </p>
+      </div>
+
+      <div class="mission-card">
+        <i class="fa-solid fa-heart"></i>
+        <h3>Support</h3>
+        <p>
+          Creating a safe and supportive community
+          for women empowerment.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROGRAMS -->
+
+  <section class="programs" id="programs">
+
+    <h2>Our Programs</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1974&auto=format&fit=crop">
+
+        <h3>Women Education</h3>
+
+        <p>
+          Helping women access better educational opportunities
+          and mentorship programs.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1974&auto=format&fit=crop">
+
+        <h3>Skill Development</h3>
+
+        <p>
+          Training women in technical and professional skills
+          to improve careers.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <img
+          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1974&auto=format&fit=crop">
+
+        <h3>Leadership Programs</h3>
+
+        <p>
+          Encouraging women to become leaders and inspire
+          future generations.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- IMPACT -->
+
+  <section class="impact">
+
+    <div>
+      <h2>500+</h2>
+      <p>Women Empowered</p>
+    </div>
+
+    <div>
+      <h2>100+</h2>
+      <p>Workshops Conducted</p>
+    </div>
+
+    <div>
+      <h2>50+</h2>
+      <p>Volunteers</p>
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section class="testimonials" id="testimonials">
+
+    <h2>Success Stories</h2>
+
+    <div class="testimonial-container">
+
+      <div class="testimonial">
+
+        <p>
+          “This foundation helped me gain confidence and improve
+          my technical skills for my career.”
+        </p>
+
+        <h4>- Anjali</h4>
+
+      </div>
+
+      <div class="testimonial">
+
+        <p>
+          “The workshops and mentorship sessions motivated me
+          to continue my education.”
+        </p>
+
+        <h4>- Sneha</h4>
+
+      </div>
+
+      <div class="testimonial">
+
+        <p>
+          “I learned leadership and communication skills
+          through their amazing programs.”
+        </p>
+
+        <h4>- Kavya</h4>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+      Join us in building a better future for women everywhere.
+    </p>
+
+    <form>
+
+      <input type="text" placeholder="Your Name" required>
+
+      <br>
+
+      <input type="email" placeholder="Your Email" required>
+
+      <br>
+
+      <textarea rows="5" placeholder="Your Message"></textarea>
+
+      <br>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 She Can Foundation | All Rights Reserved
+    </p>
+
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-linkedin"></i>
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
